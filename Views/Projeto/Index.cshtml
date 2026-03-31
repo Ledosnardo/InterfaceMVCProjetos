@@ -1,0 +1,32 @@
+﻿@model IEnumerable<Projeto>
+
+<h2>Lista de Projetos</h2>
+
+<a asp-action="Create" class="btn btn-primary">Novo Projeto</a>
+
+<table class="table table-striped mt-3">
+    <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Sigla</th>
+            <th>Ano</th>
+            <th>Status</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var projeto in Model)
+        {
+            <tr>
+                <td>@projeto.Nome</td>
+                <td>@projeto.Sigla</td>
+                <td>@projeto.Ano</td>
+                <td>@projeto.Status.GetDisplayName()</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@projeto.Id" class="btn btn-warning btn-sm">Editar</a>
+                    <a asp-action="Delete" asp-route-id="@projeto.Id" class="btn btn-danger btn-sm">Excluir</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
